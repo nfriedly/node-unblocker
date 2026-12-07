@@ -9,6 +9,12 @@ fastest web proxies available.
 [![Node.js CI](https://github.com/nfriedly/node-unblocker/actions/workflows/node.js.yml/badge.svg)](https://github.com/nfriedly/node-unblocker/actions/workflows/node.js.yml)
 [![npm-version](https://img.shields.io/npm/v/unblocker.svg)](https://www.npmjs.com/package/unblocker)
 
+### Sponsors
+
+[![Byteful](.github/sponsors/byteful/node-unblocker_Byteful_Wide.png)](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=node_unblocker_github_sponsorship)
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=node_unblocker_github_sponsorship) supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code `NODEUNBLOCKER10`: 10% off residential proxies.
+
 ### The magic part
 
 The script uses "pretty" urls which, besides looking pretty, allow links with relative paths
