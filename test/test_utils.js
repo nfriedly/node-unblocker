@@ -94,7 +94,7 @@ exports.getServersAsync = function (options) {
                 remoteServer.close.bind(remoteServer),
                 proxyServer.close.bind(proxyServer),
               ],
-              next
+              next,
             );
           },
         };
@@ -102,7 +102,7 @@ exports.getServersAsync = function (options) {
         ret.remoteUrl = "http://localhost:" + ret.remotePort + "/";
         ret.proxiedUrl = ret.homeUrl + "proxy/" + ret.remoteUrl;
         resolve(ret);
-      }
+      },
     );
   });
 };
@@ -150,7 +150,7 @@ exports.requestAndConcat = function (url) {
         res.pipe(
           concat(function (data) {
             resolve(data.toString());
-          })
+          }),
         );
       })
       .on("error", reject);

@@ -28,11 +28,11 @@ test("should decompress data compressed with gzip", async () => {
   assert.notStrictEqual(
     source,
     data.stream,
-    "it should create a new stream for decompression"
+    "it should create a new stream for decompression",
   );
   assert.ok(
     !data.headers["content-encoding"],
-    "it should remove the encoding header when decompressing"
+    "it should remove the encoding header when decompressing",
   );
 
   source.end(content);
@@ -60,11 +60,11 @@ test("should decompress data compressed with deflate", async () => {
   assert.notStrictEqual(
     source,
     data.stream,
-    "it should create a new stream for decompression"
+    "it should create a new stream for decompression",
   );
   assert.ok(
     !data.headers["content-encoding"],
-    "it should remove the encoding header when decompressing"
+    "it should remove the encoding header when decompressing",
   );
 
   source.end(content);
@@ -90,12 +90,12 @@ test("should skip requests with no content (#105)", () => {
   assert.strictEqual(
     data.headers["content-encoding"],
     "gzip",
-    "it should keep the encoding header when skipping"
+    "it should keep the encoding header when skipping",
   );
   assert.strictEqual(
     source,
     data.stream,
-    "it should not change the stream when it can tell there's no content"
+    "it should not change the stream when it can tell there's no content",
   );
 });
 
@@ -117,7 +117,7 @@ test("should skip requests with no content, even if it can't tell ahead of time"
   assert.notStrictEqual(
     source,
     data.stream,
-    "it should create a new stream for decompression"
+    "it should create a new stream for decompression",
   );
 
   data.stream.resume(); // put the stream into flowing mode so that 'end' fires
@@ -137,7 +137,7 @@ test("should request only gzip if the client supports multiple encodings (#151)"
   assert.strictEqual(
     data.headers["accept-encoding"],
     "gzip",
-    "it should change the header to gzip only"
+    "it should change the header to gzip only",
   );
 });
 
@@ -152,6 +152,6 @@ test("should remove the accept-encoding header if the client does not support gz
 
   assert.ok(
     !data.headers["accept-encoding"],
-    "it should remove unsupported encodings"
+    "it should remove unsupported encodings",
   );
 });

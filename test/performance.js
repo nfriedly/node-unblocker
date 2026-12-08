@@ -11,7 +11,7 @@ const { getServersAsync, closeServers } = require("./test_utils.js");
 const html_path = path.join(__dirname, "source/index.html");
 const js_path = path.join(
   __dirname,
-  "source/desktop_polymer_inlined_html_polymer_flags.js"
+  "source/desktop_polymer_inlined_html_polymer_flags.js",
 );
 
 function remoteApp(req, res) {
@@ -48,11 +48,11 @@ async function main() {
                   iterations_html,
                   baseFailures,
                   baseSuccesses,
-                  time
+                  time,
                 );
                 printStats(baseline);
                 next();
-              }
+              },
             );
           },
           function (next) {
@@ -66,11 +66,11 @@ async function main() {
                   iterations_html,
                   proxyFailures,
                   proxySuccesses,
-                  time
+                  time,
                 );
                 printStats(proxy, baseline);
                 next();
-              }
+              },
             );
           },
           function (next) {
@@ -84,11 +84,11 @@ async function main() {
                   iterations_js,
                   baseFailures,
                   baseSuccesses,
-                  time
+                  time,
                 );
                 printStats(baseline);
                 next();
-              }
+              },
             );
           },
           function (next) {
@@ -102,11 +102,11 @@ async function main() {
                   iterations_js,
                   proxyFailures,
                   proxySuccesses,
-                  time
+                  time,
                 );
                 printStats(proxy, baseline);
                 next();
-              }
+              },
             );
           },
         ],
@@ -114,7 +114,7 @@ async function main() {
           console.log(err || "");
           if (err) reject(err);
           else resolve();
-        }
+        },
       );
     });
   } finally {
@@ -145,7 +145,7 @@ function runTest(name, url, iterations, concurrency, cb) {
             times.push(time);
             process.stdout.write(".");
             step();
-          })
+          }),
         )
         .on("error", function (err) {
           err.time = Date.now() - start;
@@ -189,7 +189,7 @@ function printDifference(stat, proxy, baseline) {
   return format(
     "(%s% %s than the baseline)",
     Math.round(Math.abs(percentageDiff)),
-    percentageDiff > 0 ? "slower" : "faster"
+    percentageDiff > 0 ? "slower" : "faster",
   );
 }
 
@@ -203,26 +203,26 @@ function printStats(stats, baseline) {
       stats.successes,
       stats.iterations,
       stats.ms,
-      printDifference("ms", stats, baseline)
-    )
+      printDifference("ms", stats, baseline),
+    ),
   );
   console.log(
     "Average response time: " + stats.average + " miliseconds",
-    printDifference("average", stats, baseline)
+    printDifference("average", stats, baseline),
   );
   if (baseline) {
     console.log(
       format(
         "Proxy adds %s ms to each request on average",
-        stats.average - baseline.average
-      )
+        stats.average - baseline.average,
+      ),
     );
   }
   console.log(
     "Standard Deviation: " + stats.stdDev,
     printDifference("stdDev", stats, baseline)
       .replace("slower", "worse")
-      .replace("faster", "better")
+      .replace("faster", "better"),
   );
   console.log(
     format(
@@ -234,7 +234,7 @@ function printStats(stats, baseline) {
       stats._90,
       printDifference("_90", stats, baseline),
       stats._95,
-      printDifference("_95", stats, baseline)
-    )
+      printDifference("_95", stats, baseline),
+    ),
   );
 }

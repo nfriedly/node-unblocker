@@ -18,7 +18,7 @@ test("url_rewriting should support short html documents", async () => {
     const data = await requestAndConcat(servers.proxiedUrl);
     assert.strictEqual(
       data,
-      expected.toString().replace(/<remotePort>/g, servers.remotePort)
+      expected.toString().replace(/<remotePort>/g, servers.remotePort),
     );
   } finally {
     await closeServers(servers);

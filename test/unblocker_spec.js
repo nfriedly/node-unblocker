@@ -25,7 +25,7 @@ test("url_rewriting should support support all kinds of links", async () => {
     const actual = await requestAndConcat(servers.proxiedUrl);
     assert.strictEqual(
       actual,
-      expected.toString().replace(/<remotePort>/g, servers.remotePort)
+      expected.toString().replace(/<remotePort>/g, servers.remotePort),
     );
   } finally {
     await closeServers(servers);
@@ -69,10 +69,10 @@ test("should redirect root-relative urls when the correct target can be determin
           assert.strictEqual(
             res.headers.location,
             servers.proxiedUrl + "bar?query_param=new",
-            "redirect location"
+            "redirect location",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
@@ -103,10 +103,10 @@ test("should redirect root-relative urls when the correct target can be determin
           assert.strictEqual(
             res.headers.location,
             servers.proxiedUrl,
-            "redirect location"
+            "redirect location",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
@@ -132,10 +132,10 @@ test("should NOT redirect http urls that have had the slashes merged (http:/ ins
           assert.strictEqual(
             res.headers.location,
             undefined,
-            "no location header"
+            "no location header",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
@@ -154,7 +154,7 @@ test("should redirect http urls that have had the have two occurrences of /prefi
       hyperquest(
         servers.proxiedUrl.replace(
           "/proxy/http://",
-          "/proxy/http://proxy/http://"
+          "/proxy/http://proxy/http://",
         ),
         function (err, res) {
           if (err) {
@@ -164,10 +164,10 @@ test("should redirect http urls that have had the have two occurrences of /prefi
           assert.strictEqual(
             res.headers.location,
             servers.proxiedUrl,
-            "redirect location"
+            "redirect location",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
@@ -193,10 +193,10 @@ test("should redirect http urls that end in a TLD without a /", async () => {
           assert.strictEqual(
             res.headers.location,
             servers.proxiedUrl, // correct URL with the trailing /
-            "redirect location"
+            "redirect location",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
@@ -228,10 +228,10 @@ test("should redirect http urls that end in a TLD without a / when req.protocol 
           assert.strictEqual(
             res.headers.location,
             servers.proxiedUrl, // correct URL with the trailing /
-            "redirect location"
+            "redirect location",
           );
           resolve();
-        }
+        },
       ).on("error", reject);
     });
   } finally {
