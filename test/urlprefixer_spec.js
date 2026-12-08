@@ -185,7 +185,7 @@ function createStreamPromise(start, end) {
     stream.pipe(
       concat(function (actual) {
         resolve(actual);
-      })
+      }),
     );
     stream.on("error", reject);
     stream.write(start);
@@ -199,7 +199,7 @@ test("should rewrite (or not rewrite) various strings correctly", () => {
     assert.strictEqual(
       actual,
       expected,
-      "Should rewrite '" + source + "' to '" + expected + '"'
+      "Should rewrite '" + source + "' to '" + expected + '"',
     );
   });
 });
@@ -223,7 +223,7 @@ test("should correctly handle packets split at different locations", async () =>
         start.substr(-20) +
         "' and '" +
         end.substr(0, 20) +
-        "' correctly"
+        "' correctly",
     );
   }
 });

@@ -9,10 +9,10 @@ const Unblocker = require("../lib/unblocker.js");
 
 // source is http://qa-dev.w3.org/wmvs/HEAD/dev/tests/xhtml-windows-1250.xhtml which is linked to from http://validator.w3.org/dev/tests/#encoding
 const sourceContent = fs.readFileSync(
-  __dirname + "/source/xhtml-windows-1250.xhtml"
+  __dirname + "/source/xhtml-windows-1250.xhtml",
 );
 const expected = fs.readFileSync(
-  __dirname + "/expected/xhtml-windows-1250-converted-to-utf-8.xhtml"
+  __dirname + "/expected/xhtml-windows-1250-converted-to-utf-8.xhtml",
 );
 
 // first validate that the IDE or whatever didn't change the file encoding
@@ -22,11 +22,11 @@ const EXPECTED_HASH = "4a04a0aa660da6f0eec9534c0e25212a7045ea7c";
 test("source and expected xhtml-windows-1250.xhtml files should not have changed", () => {
   assert.strictEqual(
     crypto.createHash("sha1").update(sourceContent).digest("hex"),
-    SOURCE_HASH
+    SOURCE_HASH,
   );
   assert.strictEqual(
     crypto.createHash("sha1").update(expected).digest("hex"),
-    EXPECTED_HASH
+    EXPECTED_HASH,
   );
 });
 

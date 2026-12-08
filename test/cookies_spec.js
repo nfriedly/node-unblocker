@@ -107,7 +107,7 @@ test("should rewrite urls that change subdomain or protocol (but not domain)", a
   assert.notStrictEqual(
     data.stream,
     sourceStream,
-    "cookies.handleResponse should create a new stream to process content"
+    "cookies.handleResponse should create a new stream to process content",
   );
 
   const source = [

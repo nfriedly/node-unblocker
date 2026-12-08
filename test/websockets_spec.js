@@ -54,7 +54,7 @@ test("it should pass binary messages over a websocket connection", async () => {
         ws.on("message", function incoming(message) {
           assert.deepStrictEqual(
             Uint8Array.from(message),
-            Uint8Array.from([1, 2, 3, 4, 5])
+            Uint8Array.from([1, 2, 3, 4, 5]),
           );
         });
 
@@ -72,7 +72,7 @@ test("it should pass binary messages over a websocket connection", async () => {
       ws.on("message", function incoming(message) {
         assert.deepStrictEqual(
           Uint8Array.from(message),
-          Uint8Array.from([5, 4, 3, 2, 1])
+          Uint8Array.from([5, 4, 3, 2, 1]),
         );
         ws.close();
         resolve();
@@ -162,7 +162,7 @@ test("it should forward the close reason from the client to the remote server", 
           assert.strictEqual(code, 1008);
           assert.strictEqual(
             reason.toString(),
-            "Policy Violation (sent from client)"
+            "Policy Violation (sent from client)",
           );
           resolve();
         });
@@ -200,7 +200,7 @@ test("it should forward the close reason from the remote server to the client", 
         assert.strictEqual(code, 1008);
         assert.strictEqual(
           reason.toString(),
-          "Policy Violation (sent from server)"
+          "Policy Violation (sent from server)",
         );
         resolve();
       });
